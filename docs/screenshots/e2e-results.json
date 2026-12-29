@@ -1,0 +1,80 @@
+{
+ "base": "file:///workspace/repos/pyeeop-han-jang/index.html",
+ "checks": [
+  {
+   "name": "desktop console errors 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "기본값: 8단계 카드 · 8 적용",
+   "ok": true,
+   "detail": [
+    8,
+    0
+   ]
+  },
+  {
+   "name": "기본값: 서류 14줄 · 필요 13 · 해당 없음 1",
+   "ok": true,
+   "detail": [
+    14,
+    1
+   ]
+  },
+  {
+   "name": "요약 문구: 적용 8단계 중 8단계 · 서류 13종",
+   "ok": true,
+   "detail": "적용 8단계 중 8단계 해당 · 서류 14종 중 13종 필요 /  / 해당 없음으로 건너뛰는 단계 0개 · 필요 없는 서류 1종 · 기준일 2026-12-29 · 폐업일 2026-12-31"
+  },
+  {
+   "name": "가장 급한 기한: 7단계 · 2026-12-31 · D-2",
+   "ok": true,
+   "detail": "가장 급한 기한: 7단계 임대차 정리 · 원상복구 · 2026-12-31D-2"
+  },
+  {
+   "name": "직원 없음 → 건너뛰는 단계 2 (5·6)",
+   "ok": true,
+   "detail": 2
+  },
+  {
+   "name": "직원 없음 → 서류 해당 없음 5 (D04+직원 4종)",
+   "ok": true,
+   "detail": 5
+  },
+  {
+   "name": "일반·자가·영업신고 없음 → 서류 10종 필요 · 건너뛰는 단계 1",
+   "ok": true,
+   "detail": "적용 8단계 중 7단계 해당 · 서류 14종 중 10종 필요 /  / 해당 없음으로 건너뛰는 단계 1개 · 필요 없는 서류 4종 · 기준일 2026-12-29 · 폐업일 2026-12-31"
+  },
+  {
+   "name": "일반과세자 부가세 기한 2027-01-25",
+   "ok": true,
+   "detail": "2027-01-25 · D-27"
+  },
+  {
+   "name": "기본값으로 → 다시 8 적용",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "390px 가로 넘침 0px",
+   "ok": true,
+   "detail": {
+    "scrollWidth": 390,
+    "innerWidth": 390
+   }
+  },
+  {
+   "name": "mobile console errors 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "터치 타깃 ≥44px (mobile)",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "ok": true
+}
