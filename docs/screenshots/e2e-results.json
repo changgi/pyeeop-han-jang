@@ -1,5 +1,5 @@
 {
- "base": "file:///workspace/repos/pyeeop-han-jang/index.html",
+ "base": "https://changgi.github.io/pyeeop-han-jang/",
  "checks": [
   {
    "name": "desktop console errors 0",

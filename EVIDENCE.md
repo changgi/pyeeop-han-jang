@@ -46,3 +46,10 @@
 - `tests/test_engine.py` — 8단계·14종·링크 https·시나리오 20건 정확 일치·항상 8단계 반환·Baseline 열세·기한 규칙·D-day 표기·가장 급한 기한·엔진이 외부 요청을 쓰지 않음·면책 문구.
 - `scripts/benchmark.py --gate` — 빠진 단계 0, 빠진 서류 0, 정확 일치 20/20, 재현율 1.000, Baseline 보다 나음.
 - CI(`.github/workflows/ci.yml`) — gitleaks, 파이썬 구문 검사, 단위 시험, 벤치마크 게이트, 문서 대조, 로컬 서버 200 확인.
+
+## 5. 배포·CI 확인 (2026-12-29)
+
+- 저장소: https://github.com/changgi/pyeeop-han-jang (public, MIT) · 라이브: https://changgi.github.io/pyeeop-han-jang/ (GitHub Pages main/root, HTTP 200)
+- 라이브 E2E: `python3 scripts/make_screenshots.py --live https://changgi.github.io/pyeeop-han-jang/` → PASS (`docs/screenshots/e2e-results.json` 의 base가 라이브 URL)
+- 라이브 ui-craft: `verify_ui_craft.py --url https://changgi.github.io/pyeeop-han-jang/ --strict` → craft_score 100.0 A+ · GATE 3/3 PASS
+- CI: GitHub Actions 「CI」 success (gitleaks · 구문 검사 · 단위 시험 · 벤치마크 게이트 · 문서 대조 · 로컬 서버 200). `.github/workflows/ci.yml` 은 gh 앱에 workflows 권한이 없어 push 가 거부되어 GitHub 웹 UI로 커밋했다.
