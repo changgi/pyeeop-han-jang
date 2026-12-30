@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "_note": "게이트 결함 주입 자기시험 스펙 — pyeeop-han-jang. 게이트는 engine/pyeeop.js 를 QuickJS 로 실행하는 단위 시험(tests/test_engine.py — 폐업 8단계·서류 14종·기한 D-day).",
+  "root": "..",
+  "timeout": 120,
+  "cases": [
+    {
+      "id": "clean-tests",
+      "why": "망가뜨리지 않은 상태에서 엔진 단위 시험 11개가 초록인가",
+      "mutations": [],
+      "gate": "{py} -m unittest discover -s tests -p \"test_*.py\"",
+      "expect": {
+        "exit": "zero"
+      }
+    },
+    {
+      "id": "close-window-31-days",
+      "why": "폐업 후 30일 기한을 31일로 바꾸면(기한 계산 회귀) 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "engine/pyeeop.js",
+          "find": "      case 'close+30': return addDays(closeMs, 30);",
+          "replace": "      case 'close+30': return addDays(closeMs, 31);"
+        }
+      ],
+      "gate": "{py} -m unittest discover -s tests -p \"test_*.py\"",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "employee-branch-removed",
+      "why": "직원 유무 분기를 빼면(조건부 단계 적용 붕괴) 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "engine/pyeeop.js",
+          "find": "      case 'employees': return input.employees !== 'none';",
+          "replace": "      case 'employees': return false;"
+        }
+      ],
+      "gate": "{py} -m unittest discover -s tests -p \"test_*.py\"",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "dday-label-zero",
+      "why": "D-day 당일 표기를 바꾸면(D-DAY 라벨 회귀) 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "engine/pyeeop.js",
+          "find": "    if (dday === 0) return 'D-DAY';",
+          "replace": "    if (dday === 0) return 'D-0';"
+        }
+      ],
+      "gate": "{py} -m unittest discover -s tests -p \"test_*.py\"",
+      "expect": {
+        "exit": "nonzero"
+      }
+    }
+  ]
+}
